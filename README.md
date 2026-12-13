@@ -34,7 +34,7 @@ sell, a signed certificate that shows if anyone edits it.
 
 1. Open **[Releases](../../releases/latest)** and download **`PC-Component-Inspector-Windows-x64.zip`** (about 95 MB).
 2. Right-click it, choose **Extract All…**, and open the extracted folder.
-3. Double-click **`GPU-Inspector.exe`** (the program file of PC Component Inspector) and click **Yes** for administrator
+3. Double-click **`PC-Component-Inspector.exe`** and click **Yes** for administrator
    permission. If Windows shows "Windows protected your PC", click **More info → Run anyway**.
 4. Choose **I'm buying** or **I'm selling**. You can change this in **Settings**.
 
