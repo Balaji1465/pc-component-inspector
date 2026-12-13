@@ -1,8 +1,10 @@
-# GPU Inspector
+# PC Component Inspector
 
-**Check a used graphics card before you buy it, or prove its condition when you sell it.**
+**Check every part of a PC, and check a used graphics card before you buy it or sell it.**
 
-GPU Inspector tests a graphics card (NVIDIA, AMD or Intel) the way a careful technician would: it checks that the card is
+> New in 0.5.0: this app was called *GPU Inspector*. It now also checks the whole computer - see [Full PC check](#full-pc-check).
+
+PC Component Inspector tests a graphics card (NVIDIA, AMD or Intel) the way a careful technician would: it checks that the card is
 genuine, tests its memory, loads it to the limit, watches the temperatures and fans, and measures its speed. At the end you
 get a clear report that explains every result in plain words, even if you know nothing about graphics cards.
 
@@ -31,9 +33,34 @@ get a clear report that explains every result in plain words, even if you know n
 
 ---
 
+## Full PC check
+
+The app opens on the **Overview**: one tile for every part of the computer. Press **Quick check** (about 6 minutes) or
+**Full check** (about 30 minutes); click a tile to see what was found and what to do about it. A report is saved in
+`reports`.
+
+| Part | What is checked |
+|---|---|
+| Stability | Blue screens and their stop codes, shutdowns without one, hardware errors, graphics driver resets (last 30 days) |
+| Processor | Verified calculations on every thread, temperature |
+| Memory | Modules, single / dual channel, rated vs running speed, pattern test of the free memory |
+| Motherboard | BIOS age, Secure Boot, TPM |
+| Graphics card | Driver, PCIe width, load test, your last deep GPU check |
+| Power supply | The 12 V supply measured on the graphics card while processor and card are at full load |
+| Cooling | Processor and graphics temperatures at idle, under load and afterwards, graphics fans, thermal throttling |
+| Drives | Health, SMART details, temperature, wear, free space, write and read-back speed test |
+| Also | Monitor, network, sound, device drivers, Windows updates, antivirus and firewall |
+
+**What software cannot check:** the power supply's wattage, case fans and pump speed, USB ports, keyboard, dead pixels
+and anything inside the case you can only see. The report lists these for you to check yourself. Only free memory can be
+tested while Windows is running. The disk test writes one temporary file on each drive and deletes it. The load tests
+make the fans loud for a few minutes; save your work first.
+
+---
+
 ## 1. Who is it for?
 
-| You are… | GPU Inspector helps you… |
+| You are… | PC Component Inspector helps you… |
 |---|---|
 | **Buying a used card** | find out if it is genuine, healthy and as fast as it should be, *before* you pay. |
 | **Selling a card** | show buyers a trustworthy report, so you sell faster and at a fair price. |
@@ -67,7 +94,7 @@ Nothing is installed into Windows: the whole app lives in the folder you extract
 ## 4. Your first test, step by step
 
 1. **Close other programs**, especially games, browsers playing video, and overclocking tools such as MSI Afterburner.
-2. On the **Dashboard**, check that the right card is shown at the top (if you have more than one, pick it from the list).
+2. Open **GPU check** and check that the right card is shown at the top (if you have more than one, pick it from the list).
    You will see its live temperature, VRAM temperature, clock, load and power.
 3. *(Optional)* Tick **Test at factory settings**. This removes overclocks / power-limit changes for the test and puts your
    own settings back afterwards, so the result shows the card as it left the factory.
@@ -88,7 +115,7 @@ Nothing is installed into Windows: the whole app lives in the folder you extract
 | **Full check** | ~50 min automatic + ~10 min of your answers | Buying or selling: longest memory and stress tests, the most confidence. |
 | **Everything** | Full check, then your installed games and benchmarks | Seeing real frame rates in your own games as well. |
 
-Options on the Dashboard:
+Options on the GPU check page:
 
 - **FurMark 2 benchmark** (on by default) — the well-known FurMark score many buyers and sellers ask for.
 - **Render benchmark** (on by default, about 30 s) — how fast the card renders a 3D scene with realistic lighting.
@@ -119,7 +146,7 @@ Temperatures watched: **GPU**, **VRAM (memory)** and **hotspot** (the hottest po
 generation's own sensors (RTX 20/30, RTX 40 and RTX 50 all lay them out differently). On RTX 50 cards NVIDIA hides the
 hotspot; the app reads it through **GPU-Z**, which it installs automatically.
 
-**Your PC's processor (CPU) temperature** is shown on the Dashboard and the test page too, read through GPU-Z. It is
+**Your PC's processor (CPU) temperature** is shown on the GPU check page and the test page too, read through GPU-Z. It is
 the PC, not the graphics card, so it never changes the card's score - but a CPU that overheats can make the whole PC
 switch itself off in the middle of a test:
 
@@ -128,7 +155,7 @@ switch itself off in the middle of a test:
 - Under heavy load, modern CPUs run up to about 95 °C (AMD Ryzen 7000/9000) or 100 °C (Intel) **by design** - that is normal.
 - The report shows a CPU temperature chart and says in plain words whether it stayed fine.
 
-**12 V power connector:** on cards that report it, the Dashboard's Power tile shows the live connector voltage
+**12 V power connector:** on cards that report it, the GPU check page's Power tile shows the live connector voltage
 (for example "16-pin 12.33 V") and the test page has its own **12 V connector** tile. What the numbers mean:
 
 | 12 V at the connector under load | Meaning |
@@ -200,15 +227,15 @@ what was not checked, and what you should do next. Below it is every measurement
 
 ## 8. Buying a used card: the safe way
 
-**Best: test it yourself.** Bring a USB stick with GPU Inspector, put the card in a PC (yours or the seller's), and run a
+**Best: test it yourself.** Bring a USB stick with PC Component Inspector, put the card in a PC (yours or the seller's), and run a
 Quick or Full check before paying.
 
 **Testing remotely?** Use a **challenge code** so a seller cannot send you an old report or one from another card:
 
 1. Think of a short code, for example `K7Q2`, and send it to the seller **just before** they test.
-2. The seller types it on the Dashboard and runs the check. The code is printed on the report.
+2. The seller types it on the GPU check page and runs the check. The code is printed on the report.
 3. Ask the seller for the report (or the sealed certificate) **and a short video** showing the code on screen and the card in the PC.
-4. Open the report in GPU Inspector → **Verify certificate**. Any change to it shows as **TAMPERED**.
+4. Open the report in PC Component Inspector → **Verify certificate**. Any change to it shows as **TAMPERED**.
 5. At pickup, compare the card's serial number with the one in the report.
 
 **Always check yourself:** the sticker on the back of the card and on the box (model and serial must match), the power
@@ -221,7 +248,7 @@ on the maker's website.
 2. Run a **Full check** (buyers trust it more). Answer the hands-on questions honestly.
 3. Click **Seal certificate for buyers**. The first time, the app helps you create your personal signing key.
 4. Click **Share (zip)** and send the zip to buyers over WhatsApp, e-mail or any chat app.
-5. Buyers open it in GPU Inspector → **Verify certificate**. If anything was changed, it shows as **TAMPERED**.
+5. Buyers open it in PC Component Inspector → **Verify certificate**. If anything was changed, it shows as **TAMPERED**.
 
 Tip: tell buyers your key's **fingerprint** (Settings → Signing key) so they can add you as a trusted signer.
 
@@ -240,7 +267,7 @@ Some faults only show up over time: thermal paste drying out, memory starting to
 5. Tick the extras you want (factory settings, FurMark 2, render benchmark, AI test) and, if you like, a custom stress-test length.
 6. Optionally change the **alert limits** (defaults below), then click **Start the watch**.
 
-With **"Run automatically"** ticked, Windows Task Scheduler runs the check at that time even when GPU Inspector is closed
+With **"Run automatically"** ticked, Windows Task Scheduler runs the check at that time even when PC Component Inspector is closed
 (the PC must be on and you signed in). You can also press **Run today's check now** at any time.
 
 **You get an alert when, compared with the first run:**
@@ -264,9 +291,9 @@ the schedule (your reports are kept).
 
 ## 11. Updates
 
-GPU Inspector updates itself:
+PC Component Inspector updates itself:
 
-- Every time it starts, it checks for a new version. When there is one, the **Dashboard shows a banner** with the version
+- Every time it starts, it checks for a new version. When there is one, the **Overview shows a banner** with the version
   and what is new.
 - Click **Install update** on the banner (or in **Settings → Updates**), then **Restart now**. Updates are usually about 1 MB.
 - Every update is **digitally signed**. The app refuses anything that was not signed by the publisher, and if an update ever
@@ -324,9 +351,9 @@ No. The only internet use is the update check (a small file from GitHub) and the
 
 | Problem | Try this |
 |---|---|
-| "No graphics card detected" | Install the card's driver from NVIDIA / AMD / Intel, restart, and open the app again. **Check this PC** shows what is missing. |
+| "No graphics card detected" | Install the card's driver from NVIDIA / AMD / Intel, restart, and open the app again. **Requirements** shows what is missing. |
 | Some temperatures say "not reported" | Run the app as administrator and connect to the internet once so it can install its tools (Tools → Install all tools). Some cards simply do not have every sensor. |
-| The PC switches itself off during a test (no blue screen) | Look at the **CPU temp** tile on the Dashboard. Above about 85 °C while idle means the CPU cooler is not working (fan / pump cable on CPU_FAN, mounting, paste) - fix that first. If the CPU is cool, the power supply may be too weak for the graphics card: compare its wattage with the card maker's recommendation. |
+| The PC switches itself off during a test (no blue screen) | Look at the **CPU temp** tile on the GPU check page. Above about 85 °C while idle means the CPU cooler is not working (fan / pump cable on CPU_FAN, mounting, paste) - fix that first. If the CPU is cool, the power supply may be too weak for the graphics card: compare its wattage with the card maker's recommendation. |
 | A test was skipped or "unavailable" | Read the note next to it in the report. Usually a download needed internet, or the card does not support that test. |
 | FurMark only ran at 1080p | FurMark can only benchmark up to your monitor's resolution. Connect a 1440p or 4K monitor for those scores. |
 | The test stopped with "safety cut-off" | The card got too hot. Check the fans and airflow, clean the dust, and see the temperatures in the report. Repeated cut-offs mean the cooler or thermal paste needs attention. |
@@ -352,7 +379,7 @@ No. The only internet use is the update check (a small file from GitHub) and the
 
 ## 16. Credits and licences
 
-GPU Inspector © Balaji. All its tests (stress test, VRAM tests, compute, graphics, render and AI benchmarks) are its own code.
+PC Component Inspector © Balaji. All its tests (stress test, VRAM tests, compute, graphics, render and AI benchmarks) are its own code.
 
 It uses these third-party components, under their licences:
 
@@ -363,5 +390,5 @@ It uses these third-party components, under their licences:
   **cryptography** (Apache-2.0 / BSD), **nvidia-ml-py** (BSD-3), **pythonnet** (MIT), **pywin32** (PSF), **Python** (PSF),
   **pci.ids** (BSD-3 / GPL-2.0+).
 
-NVIDIA, GeForce, AMD, Radeon, Intel, Arc and other names are trademarks of their owners. GPU Inspector is not affiliated
+NVIDIA, GeForce, AMD, Radeon, Intel, Arc and other names are trademarks of their owners. PC Component Inspector is not affiliated
 with them. Results describe the tested card at the time of the test and are provided without warranty.
