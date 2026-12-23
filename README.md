@@ -8,6 +8,8 @@ A seller can sign and lock that report, and the buyer can check that nobody chan
 
 **[⬇ Download the latest version](../../releases/latest)** · Windows 10 / 11, 64-bit · free · portable (no install)
 
+**The app does not open?** → [Every message and what to do](#if-the-app-does-not-open)
+
 ---
 
 ## Contents
@@ -40,6 +42,35 @@ The app itself is not installed into Windows: to remove it, delete its folder. S
 
 **Coming from a version before 0.10.0?** Download this one once by hand into a new folder, then copy `keys`, `reports` and
 `settings.json` from the old folder to keep your data. After that, updates install themselves.
+
+### If the app does not open
+
+Find what you see on the screen. The same help is in the download: `IF-THE-APP-DOES-NOT-OPEN.txt`.
+
+| What you see | What to do |
+|---|---|
+| **"Windows protected your PC"** (blue window) | Click **More info → Run anyway**, if you downloaded it from this page. |
+| **"Smart App Control blocked an app that may be unsafe"** | There is no "Run anyway" here. See [below](#smart-app-control). |
+| **"Do you want to allow this app…"**, unknown publisher | Click **Yes**. The app needs administrator rights to read temperatures, drive health and the Windows log. |
+| **"Failed to load Python DLL"**, or a file is missing | Right-click the zip, choose **Extract All…**, and start the app in the extracted folder. Keep the `_internal` folder next to it. |
+| **The antivirus removed it** | Leave the antivirus on. Run `Get-FileHash .\PC-Component-Inspector-Windows-x64.zip` in PowerShell and compare the result with the `sha256` beside the file under [Releases](../../releases/latest). Different: delete it and download again. The same: it is the original, and you can restore it from the antivirus history if you trust it. |
+| **Nothing happens, or it closes at once** | Wait 30 seconds, look in the task bar, then restart the PC. If that does not help, extract the zip into a new short folder such as `C:\PC-Inspector`. |
+
+#### Smart App Control
+
+This protection of Windows 11 blocks apps it does not know that have no publisher signature, and this app has none yet.
+Windows cannot allow one single app, and running it as administrator does not help. You can:
+
+- **Leave it on and wait for a signed version.** This is the safest choice.
+- **Turn it off, only on your own PC and if you accept the risk:** Start → **Windows Security → App & browser control → Smart App
+  Control settings → Off**. This turns it off for *every* app on the PC. Turn it on again there when you have finished. Install all
+  Windows updates first: without the recent ones, it can only be turned on again by resetting Windows.
+
+Do not ask a seller or buyer to turn it off on their PC only for this app.
+[What Microsoft says about it](https://support.microsoft.com/en-us/windows/smart-app-control-frequently-asked-questions-285ea03d-fa88-4d56-882e-6698afdb7003)
+
+**Still not open?** Open an [issue](../../issues) with the exact words Windows shows, your Windows version (`winver`) and the last lines
+of the newest file in the app's `logs` folder. Issues are public: remove names and serial numbers first.
 
 ## 2. How an inspection runs
 
@@ -129,7 +160,7 @@ publisher's signature, or it is refused. Your reports, keys and settings stay.
 
 **A part says "Not tested".** Its test was skipped, or Windows does not report the value. It is never counted as a fault.
 
-**Antivirus warns about the download.** New, unsigned programs are sometimes flagged. Download only from this page.
+**The app does not open, or the antivirus warns.** See [If the app does not open](#if-the-app-does-not-open).
 
 **Where are the reports?** In the `reports` folder next to the program. **Settings → Data** opens it.
 
