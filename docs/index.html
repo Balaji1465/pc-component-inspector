@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- connect-src 'none': the browser itself stops this page from sending anything anywhere -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e0f11">
+<meta name="description" content="Check a sealed PC Component Inspector report on your phone. The file stays on your phone.">
+<title>Check a PC report on your phone</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c8dff'/%3E%3Cpath d='M9 16.5l5 5 9.5-11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0e0f11;--panel:#15171a;--panel2:#1b1e22;--line:#262a30;--fg:#eceef1;--muted:#9aa1ac;--accent:#4c8dff;--on:#fff;--ok:#3ecf8e;--warn:#f0a93c;--bad:#f1606a;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f5f6f8;--panel:#fff;--panel2:#eef0f3;--line:#dde1e7;--fg:#16181c;--muted:#59616d;--accent:#1f62d6;--ok:#13794c;--warn:#8f5b00;--bad:#c02a37;color-scheme:light}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:620px;margin:0 auto;padding:20px 16px calc(48px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;font-weight:650;margin-bottom:28px}
+header svg{width:30px;height:30px;flex:none}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 8px;font-weight:700;text-wrap:balance}
+h2{font-size:1.125rem;margin:0 0 6px;font-weight:650}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+button,.file{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:10px 16px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;font-weight:600;cursor:pointer;text-align:center;overflow-wrap:anywhere}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:active,.file:active{filter:brightness(.9)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,.file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+label.field{display:block;font-weight:600;margin:16px 0 6px}
+input[type=text]{width:100%;min-height:50px;padding:10px 14px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 1rem/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase}
+.gap{margin-top:12px}
+.code{font:700 2.1rem/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-align:center;padding:16px;background:var(--panel2);border-radius:11px;margin:12px 0;user-select:all;-webkit-user-select:all}
+.error{color:var(--bad);font-weight:600;margin:12px 0 0}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.lines li:first-child{border-top:0;padding-top:0}
+.lines b{display:block;font-weight:600}
+.lines span.muted{font-size:.9rem}
+.mark{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 system-ui;color:var(--bg);margin-top:1px}
+.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}.info{background:var(--muted)}
+.verdict{border-left:5px solid var(--muted)}
+.verdict.v-ok{border-left-color:var(--ok)}.verdict.v-warn{border-left-color:var(--warn)}.verdict.v-bad{border-left-color:var(--bad)}
+.score{font-size:2.4rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line)}
+details:first-of-type{border-top:0}
+summary{display:grid;grid-template-columns:24px 1fr auto;gap:10px;padding:13px 0;cursor:pointer;list-style:none;align-items:start}
+summary::-webkit-details-marker{display:none}
+summary b{font-weight:600}
+summary .state{color:var(--muted);font-size:.875rem;padding-top:2px}
+dl{margin:0 0 14px 34px;font-size:.9rem}
+dt{color:var(--muted);overflow-wrap:anywhere}
+dd{margin:0 0 8px;overflow-wrap:anywhere}
+dd.t-warn{color:var(--warn)}dd.t-bad{color:var(--bad)}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin-bottom:8px;overflow-wrap:anywhere}
+label.tick{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+label.tick:first-of-type{border-top:0}
+label.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.key{font:600 .95rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4c8dff"/><path d="M9 16.5l5 5 9.5-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>PC Component Inspector</span>
+</header>
+
+<section id="start">
+<h1>Check a seller's PC report on your phone</h1>
+<p class="muted">You need no PC. The report opens on this phone and is not uploaded anywhere.</p>
+
+<div class="panel">
+<h2>1. Before the seller tests the PC</h2>
+<p class="muted">Send the seller this code. They type it in before the inspection starts. If it is in the report, the test was made after you asked, so it cannot be an old one.</p>
+<div class="code" id="mycode" aria-live="polite"></div>
+<button id="share">Send the code to the seller</button>
+<button id="newcode" class="gap">Make a new code</button>
+<p class="small muted gap" id="codenote" role="status"></p>
+</div>
+
+<div class="panel">
+<h2>2. When you have the report</h2>
+<p class="muted">The seller sends you a file ending in <b>.gpicert</b> and a share code. In WhatsApp, save the file to your phone first.</p>
+<label class="file"><input type="file" id="file"><span id="filename">Choose the report file</span></label>
+<label class="field" for="code">Share code</label>
+<input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" maxlength="40">
+<button id="check" class="main gap" disabled>Check the report</button>
+<p class="error" id="error" role="alert" hidden></p>
+</div>
+
+<p class="small muted">Did the seller send you this link? Look at the address: it must start with <b>balaji1465.github.io/pc-component-inspector</b>. A copy on another address could show anything.</p>
+</section>
+
+<section id="result" hidden></section>
+</main>
+
+<script id="core">
+"use strict";
+/* Everything that decides whether a report is genuine. No page code in here: the tests run this part on its own.
+   Same formats as app/report/seal.py. */
+const Core = (() => {
+  const RULES = 3, MAX = 64 * 1024 * 1024;
+  const enc = new TextEncoder(), dec = new TextDecoder("utf-8", {fatal: true});
+  const fail = m => { throw new Error(m); };
+
+  // ---- JSON that keeps every number exactly as written, so the signed bytes can be rebuilt
+  class Num { constructor(t) { this.text = t; } valueOf() { return Number(this.text); } }
+  function parse(text) {
+    let i = 0, depth = 0;
+    const bad = () => fail("The file is damaged or incomplete. Ask the seller to send it again.");
+    const ws = () => { while (i < text.length && " \n\r\t".includes(text[i])) i++; };
+    const str = () => {
+      const start = i++;
+      for (;;) {
+        const c = text[i];
+        if (c === undefined) bad();
+        if (c === "\\") i += 2; else if (c === '"') { i++; break; } else i++;
+      }
+      try { return JSON.parse(text.slice(start, i)); } catch { bad(); }
+    };
+    const number = /-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
+    const value = () => {
+      ws();
+      if (++depth > 200) bad();
+      const c = text[i];
+      let out;
+      if (c === "{") {
+        out = new Map(); i++; ws();
+        if (text[i] === "}") i++;
+        else for (;;) {
+          ws(); if (text[i] !== '"') bad();
+          const k = str(); ws();
+          if (out.has(k) || text[i++] !== ":") bad();
+          out.set(k, value()); ws();
+          const d = text[i++];
+          if (d === "}") break;
+          if (d !== ",") bad();
+        }
+      } else if (c === "[") {
+        out = []; i++; ws();
+        if (text[i] === "]") i++;
+        else for (;;) {
+          out.push(value()); ws();
+          const d = text[i++];
+          if (d === "]") break;
+          if (d !== ",") bad();
+        }
+      } else if (c === '"') out = str();
+      else if (text.startsWith("true", i)) { i += 4; out = true; }
+      else if (text.startsWith("false", i)) { i += 5; out = false; }
+      else if (text.startsWith("null", i)) { i += 4; out = null; }
+      else {
+        number.lastIndex = i;
+        const m = number.exec(text);
+        if (!m) bad();
+        i += m[0].length; out = new Num(m[0]);
+      }
+      depth--;
+      return out;
+    };
+    const v = value(); ws();
+    if (i !== text.length) bad();
+    return v;
+  }
+  const byCodePoint = (a, b) => {
+    const x = Array.from(a), y = Array.from(b);
+    for (let i = 0; i < x.length && i < y.length; i++) {
+      const d = x[i].codePointAt(0) - y[i].codePointAt(0);
+      if (d) return d;
+    }
+    return x.length - y.length;
+  };
+  function canonical(v) {  // json.dumps(v, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    if (v instanceof Map) return "{" + [...v.keys()].sort(byCodePoint).map(k => JSON.stringify(k) + ":" + canonical(v.get(k))).join(",") + "}";
+    if (Array.isArray(v)) return "[" + v.map(canonical).join(",") + "]";
+    if (v instanceof Num) return v.text;
+    return JSON.stringify(v);
+  }
+  function plain(v) {  // ordinary values, for showing
+    if (v instanceof Map) { const o = Object.create(null); for (const [k, x] of v) o[k] = plain(x); return o; }
+    if (Array.isArray(v)) return v.map(plain);
+    return v instanceof Num ? Number(v.text) : v;
+  }
+  const unb64 = s => { try { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); } catch { fail("A part of the file is missing or damaged."); } };
+  const hash = async (name, b) => new Uint8Array(await crypto.subtle.digest(name, b));
+  const concat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+
+  // ---- Ed25519 (RFC 8032), verifying only: older phones do not have it built in, and one path is easier to trust
+  const P = 2n ** 255n - 19n, L = 2n ** 252n + 27742317777372353535851937790883648493n;
+  const mod = (a, m = P) => { const r = a % m; return r < 0n ? r + m : r; };
+  const pow = (b, e) => { let r = 1n; b = mod(b); while (e) { if (e & 1n) r = r * b % P; b = b * b % P; e >>= 1n; } return r; };
+  const inv = a => pow(a, P - 2n);
+  const D = mod(-121665n * inv(121666n)), I = pow(2n, (P - 1n) / 4n);
+  const le = b => { let n = 0n; for (let i = b.length - 1; i >= 0; i--) n = n << 8n | BigInt(b[i]); return n; };
+  function point(b) {
+    let y = le(b); const sign = y >> 255n; y &= (1n << 255n) - 1n;
+    if (y >= P) return null;
+    const x2 = mod((y * y - 1n) * inv(D * y * y + 1n));
+    let x = pow(x2, (P + 3n) / 8n);
+    if (mod(x * x - x2)) x = mod(x * I);
+    if (mod(x * x - x2) || (x === 0n && sign)) return null;
+    if ((x & 1n) !== sign) x = P - x;
+    return [x, y, 1n, mod(x * y)];
+  }
+  function add(p, q) {
+    const a = mod((p[1] - p[0]) * (q[1] - q[0])), b = mod((p[1] + p[0]) * (q[1] + q[0]));
+    const c = mod(2n * D * p[3] * q[3]), d = mod(2n * p[2] * q[2]), e = b - a, f = d - c, g = d + c, h = b + a;
+    return [mod(e * f), mod(g * h), mod(f * g), mod(e * h)];
+  }
+  const times = (p, n) => { let r = [0n, 1n, 1n, 0n]; while (n) { if (n & 1n) r = add(r, p); p = add(p, p); n >>= 1n; } return r; };
+  const same = (p, q) => !mod(p[0] * q[2] - q[0] * p[2]) && !mod(p[1] * q[2] - q[1] * p[2]);
+  const BASE = (() => { const b = new Uint8Array(32).fill(0x66); b[0] = 0x58; return point(b); })();
+  async function verify(pub, sig, msg) {
+    if (pub.length !== 32 || sig.length !== 64) return false;
+    const a = point(pub), r = point(sig.slice(0, 32)), s = le(sig.slice(32));
+    if (!a || !r || s >= L) return false;
+    if (same(times(a, 8n), [0n, 1n, 1n, 0n])) return false;  // a key that would accept any message
+    const k = mod(le(await hash("SHA-512", concat(sig.slice(0, 32), pub, msg))), L);
+    return same(times(BASE, s), add(r, times(a, k)));
+  }
+
+  // ---- scrypt (RFC 7914), N = 32768, r = 8, p = 1
+  function salsa(B, o) {
+    const x = new Uint32Array(16); x.set(B.subarray(o, o + 16));
+    const q = (a, b, c, d) => {
+      let t = x[a] + x[d] | 0; x[b] ^= t << 7 | t >>> 25; t = x[b] + x[a] | 0; x[c] ^= t << 9 | t >>> 23;
+      t = x[c] + x[b] | 0; x[d] ^= t << 13 | t >>> 19; t = x[d] + x[c] | 0; x[a] ^= t << 18 | t >>> 14;
+    };
+    for (let i = 0; i < 4; i++) { q(0, 4, 8, 12); q(5, 9, 13, 1); q(10, 14, 2, 6); q(15, 3, 7, 11); q(0, 1, 2, 3); q(5, 6, 7, 4); q(10, 11, 8, 9); q(15, 12, 13, 14); }
+    for (let i = 0; i < 16; i++) B[o + i] = B[o + i] + x[i] | 0;
+  }
+  async function scrypt(password, salt, N = 32768, r = 8) {
+    const key = await crypto.subtle.importKey("raw", password, "PBKDF2", false, ["deriveBits"]);
+    const pb = async (s, n) => new Uint8Array(await crypto.subtle.deriveBits({name: "PBKDF2", hash: "SHA-256", salt: s, iterations: 1}, key, n * 8));
+    const W = 32 * r, first = await pb(salt, W * 4), view = new DataView(first.buffer);
+    let X = new Uint32Array(W), Y = new Uint32Array(W);
+    for (let i = 0; i < W; i++) X[i] = view.getUint32(i * 4, true);
+    const mix = () => {
+      const T = new Uint32Array(17), t = T.subarray(0, 16);
+      t.set(X.subarray(W - 16));
+      for (let i = 0; i < 2 * r; i++) {
+        for (let j = 0; j < 16; j++) t[j] ^= X[i * 16 + j];
+        salsa(t, 0);
+        Y.set(t, (i >> 1) * 16 + (i & 1 ? W / 2 : 0));
+      }
+      [X, Y] = [Y, X];
+    };
+    const V = new Uint32Array(W * N);
+    for (let i = 0; i < N; i++) { V.set(X, i * W); mix(); }
+    for (let i = 0; i < N; i++) {
+      const at = (X[W - 16] & N - 1) * W;
+      for (let j = 0; j < W; j++) X[j] ^= V[at + j];
+      mix();
+    }
+    for (let i = 0; i < W; i++) view.setUint32(i * 4, X[i], true);
+    return pb(first, 32);
+  }
+
+  // ---- the locked file
+  const cleanCode = c => Array.from(c.toUpperCase()).filter(x => "23456789ABCDEFGHJKLMNPQRSTUVWXYZ".includes(x)).join("");
+  async function inflate(b) {
+    if (typeof DecompressionStream === "undefined") fail("This browser is too old to open the file. Update it, or use Chrome.");
+    const reader = new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate")).getReader(), parts = [];
+    for (let n = 0;;) {
+      const {done, value} = await reader.read();
+      if (done) return concat(...parts);
+      if ((n += value.length) > MAX) { reader.cancel(); fail("The file is unreasonably large."); }
+      parts.push(value);
+    }
+  }
+  async function open(text, code) {  // -> texts of the signed certificates inside
+    const box = parse(text);
+    if (!(box instanceof Map)) fail("This is not a report file.");
+    const format = box.get("format");
+    if (format === "pc-inspector-certificate" || format === "gpu-inspector-certificate") return [text];
+    if (format !== "pc-inspector-encrypted") fail("This is not a sealed report. Ask the seller for the file ending in .gpicert.");
+    if (box.get("kdf") !== "scrypt-n32768-r8-p1" || box.get("cipher") !== "AES-256-GCM") fail("This file was made by a version this page does not know.");
+    const clean = cleanCode(code);
+    if (clean.length < 16) fail("Type in the whole share code. It has five groups of four characters.");
+    const head = new Map(["format", "version", "kdf", "cipher"].map(k => [k, box.get(k)]));
+    const raw = await scrypt(enc.encode(clean), unb64(box.get("salt")));
+    const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    let packed;
+    try {
+      packed = await crypto.subtle.decrypt({name: "AES-GCM", iv: unb64(box.get("nonce")), additionalData: enc.encode(canonical(head))}, key, unb64(box.get("data")));
+    } catch { fail("Wrong share code, or the file was changed."); }
+    const inside = parse(dec.decode(await inflate(packed)));
+    return inside.get("certificates").filter(c => typeof c === "string");
+  }
+
+  async function certificate(text) {
+    const c = parse(text), signer = c.get("signer"), report = c.get("report");
+    if (!(signer instanceof Map) || !(report instanceof Map)) fail("A part of the report is missing.");
+    const kind = {"pc-inspector-certificate": "pc", "gpu-inspector-certificate": "card"}[c.get("format")];
+    if (!kind) fail("There is something in the file that is not a report.");
+    const pub = unb64(signer.get("public_key"));
+    const hex = Array.from((await hash("SHA-256", pub)).slice(0, 10), b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+    const fingerprint = hex.match(/.{4}/g).join("-");
+    const signed = new Map([["format", c.get("format")], ["version", new Num("1")], ["report", report], ["signer", signer]]);
+    const ok = fingerprint === signer.get("fingerprint") && await verify(pub, unb64(c.get("signature")), enc.encode(canonical(signed)));
+    return {kind, ok, fingerprint, signer: plain(signer), report: plain(report)};
+  }
+
+  // ---- does the verdict follow from the judged parts? (app/pc/score.py and app/pc/checks.py)
+  const isDrive = id => /^(disk|volumes|storage)/.test(id);
+  const ESSENTIAL = [["cpu", "processor stress test"], ["memory", "memory test"], ["gpu", "graphics load and 3D rendering"],
+    ["cooling", "cooling under load"], ["drives", "drive data test"], ["stability", "crash history"]];
+  const openTests = parts => ESSENTIAL.filter(([id]) => {
+    const g = parts.filter(p => p.id === id || (id === "drives" && /^(volumes|storage)/.test(p.id)));
+    return !g.length || g.some(p => p.untested);
+  }).map(e => e[1]);
+  function judge(parts) {
+    const n = s => parts.filter(p => p.status === s).length;
+    const verdict = n("fail") ? "PROBLEMS FOUND" : n("warn") ? "WORKS, WITH WARNINGS" : openTests(parts).length ? "NOT FULLY TESTED" : "HEALTHY";
+    const rank = ["skip", "info", "pass", "warn", "fail"], drives = parts.filter(p => isDrive(p.id));
+    const list = parts.filter(p => !isDrive(p.id)).map(p => ({id: p.id, status: p.status, untested: p.untested}));
+    if (drives.length) list.push({id: "drives", status: rank[Math.max(...drives.map(p => rank.indexOf(p.status)))], untested: drives.some(p => p.untested)});
+    const checked = list.filter(p => ["pass", "warn", "fail"].includes(p.status));
+    if (!checked.length) return {verdict, score: null};
+    let score = 100;
+    for (const p of checked) {
+      const core = ["stability", "cpu", "memory", "gpu", "psu", "drives"].includes(p.id);
+      score -= p.status === "fail" ? (core ? 30 : 15) : p.status === "warn" ? (core ? 7 : 4) : 0;
+    }
+    score = Math.max(0, score);
+    if (checked.some(p => p.status === "fail")) score = Math.min(score, 69);
+    if (list.some(p => p.untested)) score = Math.min(score, 89);
+    return {verdict, score};
+  }
+  const sameCode = (a, b) => { const f = x => String(x || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return !!f(a) && f(a) === f(b); };
+  function testDate(c) {
+    if (c.kind === "card") return new Date(c.report.payload.run.started_at);
+    const m = /^(\d\d) (\w{3}) (\d{4}) (\d\d):(\d\d)$/.exec((c.report.meta || {}).when || "");
+    return m ? new Date(+m[3], "JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(m[2]) / 3, +m[1], +m[4], +m[5]) : new Date(NaN);
+  }
+
+  /* [level, title, explanation] for one certificate */
+  function lines(c, myCode, now = new Date()) {
+    if (!c.ok) return [["bad", "Changed after it was signed", "Do not trust this report. The signature does not fit its contents."]];
+    const out = [["ok", "Not changed since it was signed", "Every value is exactly as it was when the seller signed it."]];
+    const stated = c.kind === "pc" ? (c.report.meta || {}).buyer_code : c.report.payload.run.challenge_code;
+    if (sameCode(stated, myCode)) out.push(["ok", "Tested with your code " + myCode, "The test was started after you gave the code to the seller."]);
+    else out.push(["warn", "Your code is not in this report", `Your code is ${myCode}, the report has ${stated || "none"}. The test may be from before you asked. Send your code and ask for a new test.`]);
+    if (c.kind === "pc") {
+      const r = c.report.result, mine = judge(r.parts), said = (r.health || {}).score;
+      if (r.rules !== RULES) out.push(["warn", "Made with other rules than this page knows", "The result cannot be confirmed here. Ask for a test with the current version of the app."]);
+      else if (mine.verdict === r.verdict && mine.score === said) out.push(["ok", "The result fits the parts", `Worked out again on this phone: ${mine.verdict.toLowerCase()}, ${mine.score} of 100.`]);
+      else out.push(["bad", "The result does not fit the parts", `The parts give ${mine.verdict.toLowerCase()}, ${mine.score} of 100. The report says ${String(r.verdict).toLowerCase()}, ${said}.`]);
+      const mode = String((c.report.meta || {}).mode || "");
+      if (mode.includes("cancelled") || (c.report.meta || {}).only) out.push(["warn", "This was not a complete check", "Ask for a complete inspection."]);
+    }
+    const days = Math.floor((now - testDate(c)) / 864e5);
+    if (Number.isNaN(days)) out.push(["warn", "No readable test date", ""]);
+    else if (days < -1) out.push(["bad", "Dated in the future", "Check the clock of the tested PC."]);
+    else out.push([days > 30 ? "warn" : "ok", days < 1 ? "Tested in the last day" : `Tested ${days} day${days > 1 ? "s" : ""} ago`, days > 30 ? "A lot can happen in that time. Ask for a new test." : ""]);
+    return out;
+  }
+  return {parse, canonical, plain, scrypt, verify, open, certificate, judge, openTests, lines, sameCode, testDate, isDrive};
+})();
+</script>
+
+<script id="page">
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };  // text only: nothing from a report is ever run
+  const MARK = {ok: "✓", warn: "!", bad: "✕", info: "i"}, WORD = {ok: "Good", warn: "Take care", bad: "Problem", info: "Note"};
+  const TONE = {pass: "ok", warn: "warn", fail: "bad"}, STATE = {pass: "OK", warn: "Warning", fail: "Problem", info: "Info", skip: "Not tested"};
+  const mark = level => { const m = el("span", "mark " + level, MARK[level]); m.setAttribute("role", "img"); m.setAttribute("aria-label", WORD[level]); return m; };
+  const panel = (title, cls = "") => { const p = el("div", "panel " + cls); if (title) p.append(el("h2", "", title)); return p; };
+
+  // ---- the buyer's own code
+  const memory = {get() { try { return localStorage.getItem("buyer-code"); } catch { return this.v; } }, set(v) { this.v = v; try { localStorage.setItem("buyer-code", v); } catch { /* private mode: kept until the page closes */ } }};
+  function newCode() {
+    const abc = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"; let s = "";
+    while (s.length < 6) { const b = crypto.getRandomValues(new Uint8Array(1))[0]; if (b < 248) s += abc[b % 31]; }
+    return s.slice(0, 3) + "-" + s.slice(3);
+  }
+  const showCode = () => { if (!memory.get()) memory.set(newCode()); $("mycode").textContent = memory.get(); };
+  showCode();
+  $("newcode").onclick = () => {
+    if (!confirm("Replace your code? A report made with the old code will then no longer match.")) return;
+    memory.set(newCode()); showCode(); $("codenote").textContent = "New code made. Send it to the seller.";
+  };
+  $("share").onclick = async () => {
+    const text = `Before I buy, please test the PC with PC Component Inspector.\n\n1. Type in my buyer's code ${memory.get()} before you start.\n2. Run a Full inspection.\n3. Press "Share a sealed copy" and send me the file and its share code.\n\nDownload: https://github.com/Balaji1465/pc-component-inspector/releases/latest`;
+    try {
+      if (navigator.share) { await navigator.share({text}); $("codenote").textContent = "Keep this code. This phone remembers it."; }
+      else { await navigator.clipboard.writeText(text); $("codenote").textContent = "Message copied. Paste it into your chat with the seller."; }
+    } catch (e) { if (e.name !== "AbortError") $("codenote").textContent = "Could not send it. Type the code into your chat yourself."; }
+  };
+
+  // ---- the file
+  let text = null;
+  const error = m => { $("error").textContent = m; $("error").hidden = !m; };
+  const ready = () => { $("check").disabled = text === null; };
+  $("file").onchange = async e => {
+    const f = e.target.files[0]; error(""); text = null;
+    if (f) {
+      $("filename").textContent = f.name;
+      if (/\.zip$/i.test(f.name)) error("This is a zip file. Open it in your Files app and choose the .gpicert file inside.");
+      else if (f.size > 32 * 1024 * 1024) error("The file is far too large for a report.");
+      else try { text = await f.text(); } catch { error("The file could not be read. Save it to your phone and choose it again."); }
+    }
+    ready();
+  };
+  $("code").onkeydown = e => { if (e.key === "Enter" && !$("check").disabled) $("check").click(); };
+  $("check").onclick = async () => {
+    error("");
+    if (!globalThis.crypto || !crypto.subtle) return error("This page must be opened from its https address to check a signature.");
+    const b = $("check"); b.disabled = true; b.textContent = "Checking…";
+    await new Promise(r => setTimeout(r, 60));  // let the button change first
+    try {
+      const certs = [];
+      for (const t of await Core.open(text, $("code").value)) certs.push(await Core.certificate(t));
+      if (!certs.length) throw new Error("There is no report in this file.");
+      show(certs);
+    } catch (e) { error(e instanceof RangeError ? "This phone does not have enough free memory. Close other apps and try again." : e.message); }
+    b.textContent = "Check the report"; ready();
+  };
+
+  // ---- the result
+  function show(certs) {
+    const out = $("result"); out.replaceChildren();
+    const pc = certs.find(c => c.kind === "pc"), card = certs.find(c => c.kind === "card"), main = pc || card;
+    const lines = Core.lines(main, memory.get());
+    const others = certs.filter(c => c !== main);
+    if (others.some(c => !c.ok)) lines.unshift(["bad", "A part of this file was changed", "The graphics card report inside does not fit its signature."]);
+    if (others.some(c => c.fingerprint !== main.fingerprint)) lines.push(["bad", "Signed by different people", "The parts of this file do not carry the same signature."]);
+    if (pc && card && pc.ok && card.ok && !(pc.report.identity.gpu || []).includes(card.signer.card.name)) lines.push(["warn", "The graphics card report names another card", `It is for ${card.signer.card.name}.`]);
+    const intact = certs.every(c => c.ok);
+
+    const head = el("h1"); out.append(head);
+    const sub = el("p", "muted"); out.append(sub);
+    const list = el("ul", "lines"), trust = panel("Is the report genuine?"); trust.append(list); out.append(trust);
+    let confirmed = false;
+    const key = ["warn", `Signed by “${main.signer.owner || "unnamed"}”`, ""];
+    const draw = () => {
+      const all = intact ? [lines[0], confirmed ? ["ok", key[1], "You compared the key with the seller."] : [key[0], key[1], "Anyone can type any name. Compare the key below with the seller."], ...lines.slice(1)] : lines;
+      const bad = all.some(l => l[0] === "bad"), open = all.some(l => l[0] === "warn");
+      head.textContent = bad ? "Do not trust this report" : open ? "Unchanged, but some questions are open" : "This report checks out";
+      sub.textContent = bad ? "Do not pay on the strength of this file." : "This shows whether the report is genuine. How good the PC is comes below.";
+      list.replaceChildren(...all.map(([level, t, x]) => { const li = el("li"), d = el("div"); d.append(el("b", "", t)); if (x) d.append(el("span", "muted", x)); li.append(mark(level), d); return li; }));
+    };
+    if (intact) {
+      trust.append(el("p", "gap small muted", "On a call, ask the seller to open Settings in the app and read out their key. It must be:"), el("p", "key", main.fingerprint));
+      const b = el("button", "", "The key is the same"); b.onclick = () => { confirmed = true; draw(); b.remove(); }; trust.append(b);
+    }
+    draw();
+    if (intact) {
+      if (pc) pcReport(out, pc);
+      if (card) cardReport(out, card);
+      handover(out, pc, card);
+      const limit = panel("What no file can prove");
+      limit.append(el("p", "muted", "A signature shows that nobody changed the report. It cannot show that the seller was honest when making it: somebody with enough skill could sign invented values. The best protection is a video call where you see your code typed in and the test start, and a look at the PC before you pay."));
+      out.append(limit);
+    }
+    const again = el("button", "", "Check another report"); again.onclick = () => { out.hidden = true; $("start").hidden = false; scrollTo(0, 0); }; out.append(again);
+    $("start").hidden = true; out.hidden = false; scrollTo(0, 0); head.tabIndex = -1; head.focus({preventScroll: true});
+  }
+  const row = (dl, name, value, st) => { dl.append(el("dt", "", name)); dl.append(el("dd", TONE[st] && st !== "pass" ? "t-" + TONE[st] : "", value)); };
+
+  function pcReport(out, c) {
+    const r = c.report.result, m = c.report.meta, tone = {"HEALTHY": "ok", "WORKS, WITH WARNINGS": "warn", "PROBLEMS FOUND": "bad"}[r.verdict] || "";
+    const top = panel("The PC", "verdict v-" + tone), score = (r.health || {}).score;
+    top.append(el("div", "score", score === null || score === undefined ? "No score" : `${score} of 100`));
+    const v = String(r.verdict); top.append(el("p", "", v[0] + v.slice(1).toLowerCase()), el("p", "muted small", `${m.pc || "PC"}, tested ${m.when} (${m.mode})`));
+    const left = Core.openTests(r.parts);
+    if (left.length) top.append(el("p", "", "Not tested: " + left.join(", ") + "."));
+    out.append(top);
+    const parts = panel("Every part"), order = ["fail", "warn", "skip", "info", "pass"];
+    for (const p of [...r.parts].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status))) {
+      const d = el("details"), s = el("summary"), name = el("div"), open = p.untested && !["fail", "warn"].includes(p.status);
+      name.append(el("b", "", p.title));
+      if (["fail", "warn"].includes(p.status) || open) name.append(el("div", "muted small", p.summary));
+      s.append(mark(open ? "info" : TONE[p.status] || "info"), name, el("span", "state", open ? "Not tested" : STATE[p.status])); d.append(s);
+      const dl = el("dl"); for (const [n, val, st] of p.rows) row(dl, n, val, st); d.append(dl); parts.append(d);
+    }
+    out.append(parts);
+    const ask = r.parts.filter(p => ["fail", "warn"].includes(p.status));
+    if (ask.length || left.length) {
+      const p = panel("Ask the seller"), ul = el("ul", "plain");
+      for (const x of ask) ul.append(el("li", "", `${x.title}: ${x.summary}`));
+      for (const x of left) ul.append(el("li", "", `Please also run the ${x}.`));
+      p.append(ul); out.append(p);
+    }
+  }
+  function cardReport(out, c) {
+    const run = c.report.payload.run, res = c.report.payload.result, p = panel("The graphics card"), dl = el("dl"); dl.style.marginLeft = "0";
+    p.append(el("div", "score", `${res.score} of 100`)); p.append(el("p", "", String(res.verdict)));
+    row(dl, "Card", run.identity.name); row(dl, "Card BIOS", c.signer.card.vbios || "not reported");
+    if (c.signer.card.uuid) row(dl, "Unique ID of the card", c.signer.card.uuid);
+    for (const k of res.categories || []) if (k.points_possible) row(dl, k.label, `${k.points_earned} of ${k.points_possible} points`);
+    p.append(dl); out.append(p);
+  }
+  function handover(out, pc, card) {
+    const p = panel("Before you pay: look at the PC"), id = pc ? pc.report.identity : {gpu: [card.signer.card.name]};
+    p.append(el("p", "muted", "Ask the seller to open the app on the PC. Its Components pages must show exactly these parts."));
+    const items = [["Motherboard", id.board], ["Processor", id.cpu], ...(id.gpu || []).map(x => ["Graphics", x]), ...(id.memory || []).map(x => ["Memory", x]), ...(id.drives || []).map(x => ["Drive", x])];
+    const tick = t => { const l = el("label", "tick"), i = el("input"); i.type = "checkbox"; l.append(i, el("span", "", t)); p.append(l); };
+    for (const [n, v] of items) if (v) tick(`${n}: ${v}`);
+    tick("The PC starts, has a picture and makes no odd noise"); tick("Every USB port, the sound and the network work"); tick("The seller has the invoice, and removed their accounts from Windows");
+    out.append(p);
+  }
+})();
+</script>
+</body>
+</html>
