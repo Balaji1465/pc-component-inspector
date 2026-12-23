@@ -8,6 +8,8 @@ A seller can sign and lock that report, and the buyer can check that nobody chan
 
 **[⬇ Download the latest version](../../releases/latest)** · Windows 10 / 11, 64-bit · free · portable (no install)
 
+**Buying, and no PC at hand?** → [Check the seller's report on your phone](https://balaji1465.github.io/pc-component-inspector/)
+
 **The app does not open?** → [Every message and what to do](#if-the-app-does-not-open)
 
 ---
@@ -37,6 +39,10 @@ A seller can sign and lock that report, and the buyer can check that nobody chan
    code-signed yet, so Windows may show "Windows protected your PC": click **More info → Run anyway**.
 4. Choose whether you are buying or selling.
 5. If test tools are missing, one window lists them with their size and licence, and one button downloads them all.
+
+**What you see first.** A few seconds after the start, the overview and the component pages show the real hardware of the PC:
+models, sizes, health values and live readings. No test is needed for that. Parts that have a test say **Not tested** until it has
+run, unless the reading already shows a problem. These first readings never count toward a score, a report or a certificate.
 
 The app itself is not installed into Windows: to remove it, delete its folder. Steam benchmarks are removed in Steam.
 
@@ -94,6 +100,19 @@ of the newest file in the app's `logs` folder. Issues are public: remove names a
 | **Also** | Motherboard, BIOS, monitor, network, sound, devices, drivers, Windows, security, battery |
 
 The app also names a changed power limit or clock, because such a card was not tested as it left the factory.
+
+### Which hardware works
+
+The app is made for 64-bit Windows 10 and 11 PCs with NVIDIA, AMD or Intel parts. It does not run on macOS, Linux or Windows on ARM.
+The tests are the same for every graphics brand. The sensors are not:
+
+| Graphics | Sensors | Tried on real hardware |
+|---|---|---|
+| **NVIDIA** | The most complete; many cards also report the voltage at the power cable | Yes |
+| **AMD** | Depends on the card and driver | Only sensor readings, on the graphics inside a Ryzen processor |
+| **Intel** | Fewer | Not yet |
+
+A sensor the hardware does not offer is shown as "not reported". It is never guessed and never counted as a fault.
 
 ## 4. Real 3D benchmarks and Download all
 
