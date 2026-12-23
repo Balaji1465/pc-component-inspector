@@ -1,30 +1,27 @@
 # PC Component Inspector
 
-**Check every part of a PC, or a used graphics card, before you buy it, and prove its condition when you sell it.**
+**Check every part of a PC before you buy it, and prove its condition when you sell it.**
 
-PC Component Inspector tests a Windows PC the way a careful technician would: it reads every component, stresses the
-processor, memory, graphics card and drives, watches temperatures and the 12 V power supply under load, and reads Windows'
-own crash history. You get a health score, a plain-English report that says what is wrong and what to do, and, if you
-sell, a signed certificate that shows if anyone edits it.
+PC Component Inspector tests a whole Windows PC, or one used part. It puts the parts under load, compares them with what
+they claim to be, reads Windows' own crash history, and writes one report with a verdict, a score and every measured value.
+A seller can sign and lock that report, and the buyer can check that nobody changed it.
 
 **[⬇ Download the latest version](../../releases/latest)** · Windows 10 / 11, 64-bit · free · portable (no install)
-
-> This app was called *GPU Inspector* until version 0.5.0.
 
 ---
 
 ## Contents
 
 1. [Download and start](#1-download-and-start)
-2. [What it checks](#2-what-it-checks)
-3. [The screens](#3-the-screens)
-4. [Buying: the safe way](#4-buying-the-safe-way)
-5. [Selling: prove the condition](#5-selling-prove-the-condition)
-6. [Deep graphics card check](#6-deep-graphics-card-check)
+2. [How an inspection runs](#2-how-an-inspection-runs)
+3. [What it tests](#3-what-it-tests)
+4. [Real 3D benchmarks and Download all](#4-real-3d-benchmarks-and-download-all)
+5. [Buying](#5-buying)
+6. [Selling](#6-selling)
 7. [Warranty Watch](#7-warranty-watch)
 8. [Updates](#8-updates)
 9. [Safety and privacy](#9-safety-and-privacy)
-10. [What software cannot check](#10-what-software-cannot-check)
+10. [What a report cannot promise](#10-what-a-report-cannot-promise)
 11. [Questions and problems](#11-questions-and-problems)
 12. [Credits and licences](#12-credits-and-licences)
 
@@ -34,116 +31,117 @@ sell, a signed certificate that shows if anyone edits it.
 
 1. Open **[Releases](../../releases/latest)** and download **`PC-Component-Inspector-Windows-x64.zip`** (about 95 MB).
 2. Right-click it, choose **Extract All…**, and open the extracted folder.
-3. Double-click **`PC-Component-Inspector.exe`** and click **Yes** for administrator
-   permission. If Windows shows "Windows protected your PC", click **More info → Run anyway**.
-4. Choose **I'm buying** or **I'm selling**. You can change this in **Settings**.
+3. Double-click **`PC-Component-Inspector.exe`** and click **Yes** for administrator permission. The app is not
+   code-signed yet, so Windows may show "Windows protected your PC": click **More info → Run anyway**.
+4. Choose whether you are buying or selling.
+5. If test tools are missing, one window lists them with their size and licence, and one button downloads them all.
 
-Nothing is installed into Windows. To remove the app, delete its folder. Helper tools (GPU-Z, FurMark 2, a sensor library)
-are downloaded from their official websites when first needed; after that it works offline.
+The app itself is not installed into Windows: to remove it, delete its folder. Steam benchmarks are removed in Steam.
 
-## 2. What it checks
+**Coming from a version before 0.10.0?** Download this one once by hand into a new folder, then copy `keys`, `reports` and
+`settings.json` from the old folder to keep your data. After that, updates install themselves.
 
-| Component | What is checked |
+## 2. How an inspection runs
+
+1. **Your part comes first.** Screen, keyboard, sound, USB ports, fans, cables and case, and starting 3DMark. You can skip
+   any of them; the report then says "not tested".
+2. **Then the PC tests itself.** You can walk away. **Quick** takes about 20 minutes, **Full** about 90. Use Full before
+   money changes hands.
+3. **You get one report** with a verdict, a score and a result for every part.
+
+## 3. What it tests
+
+| Part | What is tested |
 |---|---|
-| **Processor** | Model, cores, clocks; a stress test on every thread where each calculation is verified; temperature |
-| **Motherboard** | Board and BIOS version, Secure Boot, TPM |
-| **Memory** | Modules, single or dual channel, rated vs running speed, pattern test of the free memory |
-| **Graphics card** | Driver, PCIe width, load test; the [deep check](#6-deep-graphics-card-check) adds VRAM tests and more |
-| **Power supply** | 12 V measured on the graphics card while processor and card are both at full load; shutdown history |
-| **Cooling** | Processor and graphics temperatures at idle, under load and afterwards; fans; thermal throttling |
-| **Drives** | Health, SMART details, temperature, wear, hours, free space, write and read-back speed with data verification |
-| **Monitor, network, sound** | Model and refresh rate; adapters, router reply and name lookup; sound devices |
-| **Devices, Windows, security** | Driver problems; version, updates and pending restarts; antivirus and firewall |
-| **Stability** | Blue screens and their stop codes, sudden power-offs, hardware errors, graphics driver resets (last 30 days) |
+| **Processor** | Calculations with known results on every thread, temperature, clock |
+| **Memory** | Pattern test of the free memory, modules, rated and running speed, single or dual channel |
+| **Graphics card** | Real model against the claimed one, video memory, calculations and 3D pictures compared bit by bit, load, temperatures, fans, real 3D benchmarks |
+| **Drives** | Health values, wear, hours, cable errors, write and read-back, speed |
+| **Power supply** | 12 V at the graphics card and sudden power-offs while processor and graphics card run at full load |
+| **Cooling** | Temperatures at idle, under load and afterwards; throttling |
+| **Stability** | Blue screens, sudden power-offs, hardware errors and graphics resets in the Windows log |
+| **Also** | Motherboard, BIOS, monitor, network, sound, devices, drivers, Windows, security, battery |
 
-**Manual tests** you do in a minute: a full-screen dead-pixel test, a keyboard tester, a left / right speaker test and a
-USB port tester. Their results go into the report.
+The app also names a changed power limit or clock, because such a card was not tested as it left the factory.
 
-A **Quick check** takes about 6 minutes, a **Full check** about 30. Each component can also be tested on its own.
+## 4. Real 3D benchmarks and Download all
 
-## 3. The screens
+FurMark alone does not pass a card here. It puts a steady, simple load on the card, and cards with unstable clocks or weak
+memory can pass it and still crash in games. A graphics card is only called good after a real 3D benchmark or game has run
+without a crash or driver reset. Without one, the verdict is **Not fully tested**.
 
-- **Overview:** the health score (0–100, grade A–D), every component with its status, and live processor load, memory,
-  graphics temperature and power.
-- **One tab per component:** what the hardware is, the key numbers, what to ask or do as a buyer or seller, every measured
-  value with advice, and earlier checks so you can see changes.
-- **History:** every saved check; pick two to compare them side by side.
-- **Reports:** a web page, a **PDF**, and a ready-to-paste **sales listing** built from the measured values.
-- **Settings:** buyer or seller mode, accent colour, animations, check defaults, your signing key, trusted sellers.
+You do not need to own a game. **Setup → Test tools → Download all** gets everything:
 
-## 4. Buying: the safe way
+| Tool | Where it comes from | How it runs |
+|---|---|---|
+| Unigine Superposition | unigine.com, 1.3 GB | By itself |
+| Unreal Engine 5: Black Myth: Wukong Benchmark Tool | Free on Steam, about 9 GB | By itself; the first time you accept its agreement |
+| 3DMark demo (Steel Nomad, Time Spy) | Free on Steam | You press start once, the app watches |
+| FurMark 2, PresentMon, LibreHardwareMonitor, GPU-Z | Their makers | By themselves |
 
-1. Run a **Full check** on the PC while you are there, or ask the seller for their certificate.
-2. Open **Verify certificate** and drop the seller's `.gpicert` file in. A changed file is rejected.
-3. Compare the hardware listed in the certificate with the PC in front of you.
-4. Check the seller's key fingerprint with them by phone before you trust it.
-5. For the graphics card, run its **Full check** and compare with the listing.
-6. Walk away from repeated blue screens, sudden power-offs, memory errors or drive failures.
+Nothing is downloaded without your click. Steam tools need Steam and a free account on the tested PC. The free editions of
+Superposition and 3DMark are for private use; a business needs their professional editions.
 
-## 5. Selling: prove the condition
+## 5. Buying
 
-1. Clean out the dust, fix what you can, then run a **Full check**.
-2. Press **Create certificate for buyers** on the Overview. The first time, you create a signing key protected by a
-   password. Send the `.gpicert` file to the buyer.
-3. Use **Copy listing** for your sales post and **Save PDF** for buyers who want a document.
-4. Before handing over: back up your files, sign out of your accounts and reinstall Windows.
+1. Open **Verify certificate**, get a **buyer's code** and give it to the seller before they test. If the code is in the
+   report, the report was made after you asked for it.
+2. Drop the seller's `.gpicert` file on the same page and type in the share code. The app checks the signature and works the
+   result out again from the measurements. A changed file is refused.
+3. At pickup, use **Compare with this PC**, and run a Quick inspection if you can.
+4. **What this means** gives you the points to raise, the questions to ask and a checklist.
 
-Certificates contain the judged results and the hardware models, not serial numbers or your files.
+## 6. Selling
 
-## 6. Deep graphics card check
-
-The **Graphics card** tab tests a card (NVIDIA, AMD or Intel) in depth: identity against what the card claims to be, two
-VRAM tests, a full-power stress test, calculation checks, memory bandwidth and compute speed against what that model should
-reach, fans, display outputs, a physical inspection checklist, and the card's own history where it keeps one (NVIDIA).
-You can test at factory settings, use a **challenge code** to check a seller's test remotely, and run games and benchmarks.
+1. Clean out the dust, fix what you can, and type in the buyer's code if you got one.
+2. Run a **Full** inspection.
+3. Press **Share a sealed copy**. Send the file one way and the share code another way, for example by phone.
+4. **Copy a sales listing** writes your advert from the measured parts, with the known faults in it.
 
 ## 7. Warranty Watch
 
-Some faults appear slowly. **Warranty Watch** (under Graphics tools) tests the graphics card on a schedule you choose,
-compares every run with the first, and warns you when temperatures rise, speed drops or errors appear, while the card is
-still under warranty. It can pack the dated reports as evidence for a claim.
+Choose the parts and the last day of your warranty or return period. The app tests them on a schedule, compares every run
+with the first one and tells you about new errors, crashes and slowdowns. **Save proof for a claim** puts the summary and all
+dated reports in one zip.
 
 ## 8. Updates
 
-The app checks for a new version when it starts and shows it on the Overview. **Install update** downloads about 1 MB and
-you restart. Every update is digitally signed; anything else is refused, and if an update fails to start, the app goes back
-to the previous version by itself. Your reports, keys and settings are kept.
+From 0.10.0 on, updates install themselves; you can turn that off in **Settings → Updates**. Every update must carry the
+publisher's signature, or it is refused. Your reports, keys and settings stay.
 
 ## 9. Safety and privacy
 
-- The load tests are like a very demanding game. They stop if the graphics card or processor gets too hot.
-- No firmware is changed. The disk test writes one temporary file on each drive and deletes it. Fans return to automatic.
+- The load tests are like a very demanding game. They stop when the graphics card or processor gets too hot.
+- No firmware is changed. The drive test writes a temporary file and deletes it. Fans go back to automatic.
 - **Nothing is uploaded.** Reports stay in the app's folder until you share them.
-- A faulty PC may crash during a test. That is exactly what you want to know before paying.
+- A faulty PC may crash during a test. Save your work first.
 
-## 10. What software cannot check
+## 10. What a report cannot promise
 
-The power supply's wattage and age, case fans and pump speed, physical damage, a burnt smell or coil noise, and anything
-only visible inside the case. Only free memory can be tested while Windows is running (use Windows Memory Diagnostic for
-all of it). Parts Windows cannot report are shown as **Not checked**, never as a fault.
+- No software can be 100 % right about hardware. A fault that did not show during the test is not in the report.
+- A signature proves that the file was not changed. It cannot prove that a dishonest seller tested the PC you are being
+  sold: use a buyer's code and compare at pickup.
+- Only free memory can be tested while Windows runs. Software cannot read the wattage or age of a power supply.
 
 ## 11. Questions and problems
 
-**The PC switches off during a test.** Check the processor temperature first (cooler, pump, paste), then the power supply
-wattage against what the graphics card maker recommends.
+**The PC switches off during a test.** Check the processor temperature first (cooler, pump, paste), then the power supply.
 
-**A part says "Not checked".** Run its test from its tab; a few details need administrator rights.
+**A part says "Not tested".** Its test was skipped, or Windows does not report the value. It is never counted as a fault.
 
 **Antivirus warns about the download.** New, unsigned programs are sometimes flagged. Download only from this page.
 
-**Where are the reports?** In the `reports` folder next to the program; **Settings → Data** opens it.
+**Where are the reports?** In the `reports` folder next to the program. **Settings → Data** opens it.
 
 ## 12. Credits and licences
 
-PC Component Inspector © Balaji. Its tests (processor, memory, disk, graphics load, VRAM, compute and render benchmarks)
-are its own code. It uses these third-party components, under their licences:
+PC Component Inspector © Balaji. It uses these components under their own licences:
 
-- **FurMark 2** © Geeks3D: freeware, downloaded from Geeks3D when first used, never repackaged.
-- **LibreHardwareMonitor** (MPL-2.0): used only for AMD / Intel sensors, downloaded when first used.
-- **TechPowerUp GPU-Z:** downloaded from techpowerup.com (checked by hash and signature), never repackaged.
-- **Qt / PySide6** (LGPL-3.0), **wgpu-py** (BSD-2), **NumPy** (BSD), **pydantic** (MIT), **pyqtgraph** (MIT),
+- **Unigine Superposition**, **3DMark**, **Black Myth: Wukong Benchmark Tool**, **FurMark 2** (Geeks3D), **TechPowerUp GPU-Z**,
+  **PresentMon** (Intel, MIT) and **LibreHardwareMonitor** (MPL-2.0) are not in the download. They come from their makers.
+- **Qt / PySide6** (LGPL-3.0), **wgpu-py** (BSD-2), **pyopencl** (MIT), **NumPy** (BSD), **pydantic** (MIT), **pyqtgraph** (MIT),
   **cryptography** (Apache-2.0 / BSD), **nvidia-ml-py** (BSD-3), **pythonnet** (MIT), **pywin32** (PSF), **Python** (PSF),
   **pci.ids** (BSD-3 / GPL-2.0+).
 
-NVIDIA, GeForce, AMD, Radeon, Intel, Arc and other names are trademarks of their owners; the app is not affiliated with
-them. Results describe the PC at the time of the test and are provided without warranty.
+NVIDIA, GeForce, AMD, Radeon, Intel and other names are trademarks of their owners; the app is not affiliated with them.
+Results describe the PC at the time of the test and are provided without warranty.
