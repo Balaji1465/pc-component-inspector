@@ -122,11 +122,25 @@ Superposition and 3DMark are for private use; a business needs their professiona
 3. At pickup, use **Compare with this PC**, and run a Quick inspection if you can.
 4. **What this means** gives you the points to raise, the questions to ask and a checklist.
 
+### No PC? Check the report on your phone
+
+Open **https://balaji1465.github.io/pc-component-inspector/** in your phone's browser.
+
+1. The page makes a **buyer's code**. Send it to the seller before they test.
+2. Save the seller's `.gpicert` file to your phone, choose it on the page and type in the share code.
+3. You see whether the file was changed, whether your code is in it, every part with its result, what was not tested, what to
+   ask, and the parts to compare when you meet.
+
+The file is opened on your phone and not uploaded. The page checks the signature, and that the verdict and score fit the
+judged parts. Judging the parts again from the raw measurements needs the app on a PC. No file can prove that a seller was
+honest when making it, so watch your code being typed in on a video call, and look at the PC before you pay.
+
 ## 6. Selling
 
 1. Clean out the dust, fix what you can, and type in the buyer's code if you got one.
 2. Run a **Full** inspection.
-3. Press **Share a sealed copy**. Send the file one way and the share code another way, for example by phone.
+3. Press **Share a sealed copy**. Send the file one way and the share code another way, for example by phone. **Copy a message
+   for the buyer** explains how to check it on a phone.
 4. **Copy a sales listing** writes your advert from the measured parts, with the known faults in it.
 
 ## 7. Warranty Watch
