@@ -105,7 +105,7 @@ label.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent
 /* Everything that decides whether a report is genuine. No page code in here: the tests run this part on its own.
    Same formats as app/report/seal.py. */
 const Core = (() => {
-  const RULES = 3, MAX = 64 * 1024 * 1024;
+  const RULES = 4, MAX = 64 * 1024 * 1024;
   const enc = new TextEncoder(), dec = new TextDecoder("utf-8", {fatal: true});
   const fail = m => { throw new Error(m); };
 
@@ -349,7 +349,7 @@ const Core = (() => {
     else out.push(["warn", "Your code is not in this report", `Your code is ${myCode}, the report has ${stated || "none"}. The test may be from before you asked. Send your code and ask for a new test.`]);
     if (c.kind === "pc") {
       const r = c.report.result, mine = judge(r.parts), said = (r.health || {}).score;
-      if (r.rules !== RULES) out.push(["warn", "Made with other rules than this page knows", "The result cannot be confirmed here. Ask for a test with the current version of the app."]);
+      if (r.rules !== RULES && r.rules !== 3) out.push(["warn", "Made with other rules than this page knows", "The result cannot be confirmed here. Ask for a test with the current version of the app."]);
       else if (mine.verdict === r.verdict && mine.score === said) out.push(["ok", "The result fits the parts", `Worked out again on this phone: ${mine.verdict.toLowerCase()}, ${mine.score} of 100.`]);
       else out.push(["bad", "The result does not fit the parts", `The parts give ${mine.verdict.toLowerCase()}, ${mine.score} of 100. The report says ${String(r.verdict).toLowerCase()}, ${said}.`]);
       const mode = String((c.report.meta || {}).mode || "");
