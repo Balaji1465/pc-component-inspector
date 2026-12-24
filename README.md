@@ -90,14 +90,19 @@ of the newest file in the app's `logs` folder. Issues are public: remove names a
 
 | Part | What is tested |
 |---|---|
-| **Processor** | Calculations with known results on every thread, temperature, clock |
-| **Memory** | Pattern test of the free memory, modules, rated and running speed, single or dual channel |
-| **Graphics card** | Real model against the claimed one, video memory, calculations and 3D pictures compared bit by bit, load, temperatures, fans, real 3D benchmarks |
-| **Drives** | Health values, wear, hours, cable errors, write and read-back, speed |
-| **Power supply** | 12 V at the graphics card and sudden power-offs while processor and graphics card run at full load |
+| **Processor** | Calculations with known results on every core, together and one at a time; heat; whether it holds its speed; the known voltage fault of Intel's 13th / 14th generation |
+| **Memory** | Eight patterns in the free memory, measured speed, modules, rated and running speed, single or dual channel |
+| **Graphics card** | Real model against the claimed one, video memory, calculations and 3D pictures compared bit by bit (also while hot), slot speed under load, temperatures, fans, real 3D benchmarks |
+| **Drives** | Health values, wear, hours, cable errors and connection speed; places read all over the drive; write and read-back |
+| **Power supply** | Processor and graphics card at full load, then quick jumps in load like in games; 12 V at the graphics card; sudden power-offs |
 | **Cooling** | Temperatures at idle, under load and afterwards; throttling |
 | **Stability** | Blue screens, sudden power-offs, hardware errors and graphics resets in the Windows log |
-| **Also** | Motherboard, BIOS, monitor, network, sound, devices, drivers, Windows, security, battery |
+| **Motherboard** | Its USB, SATA, M.2, network and sound controllers, the M.2 connection, errors recorded while everything is under load, BIOS |
+| **Also** | Monitor, network, sound, devices, drivers, Windows, security, battery |
+
+Every result says what it rests on: *tested under load*, *watched under load*, or only *read from the PC*. If the PC goes down
+in the middle of a test, the app remembers it and names the test in the next report. Windows settings, such as the firewall
+or a nearly full drive, are listed as advice and never lower the score of the hardware.
 
 The app also names a changed power limit or clock, because such a card was not tested as it left the factory.
 
