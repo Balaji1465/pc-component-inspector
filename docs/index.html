@@ -105,7 +105,7 @@ label.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent
 /* Everything that decides whether a report is genuine. No page code in here: the tests run this part on its own.
    Same formats as app/report/seal.py. */
 const Core = (() => {
-  const RULES = 4, MAX = 64 * 1024 * 1024;
+  const RULES = 5, MAX = 64 * 1024 * 1024;
   const enc = new TextEncoder(), dec = new TextDecoder("utf-8", {fatal: true});
   const fail = m => { throw new Error(m); };
 
@@ -155,6 +155,7 @@ const Core = (() => {
       else if (text.startsWith("true", i)) { i += 4; out = true; }
       else if (text.startsWith("false", i)) { i += 5; out = false; }
       else if (text.startsWith("null", i)) { i += 4; out = null; }
+      else if (/^(?:NaN|-?Infinity)/.test(text.slice(i, i + 9))) { const w = /^(?:NaN|-?Infinity)/.exec(text.slice(i, i + 9))[0]; i += w.length; out = new Num(w); }  // an unusable reading, kept as recorded
       else {
         number.lastIndex = i;
         const m = number.exec(text);
@@ -280,7 +281,7 @@ const Core = (() => {
     const format = box.get("format");
     if (format === "pc-inspector-certificate" || format === "gpu-inspector-certificate") return [text];
     if (format !== "pc-inspector-encrypted") fail("This is not a sealed report. Ask the seller for the file ending in .gpicert.");
-    if (box.get("kdf") !== "scrypt-n32768-r8-p1" || box.get("cipher") !== "AES-256-GCM") fail("This file was made by a version this page does not know.");
+    if (!isVersion(box.get("version")) || box.get("kdf") !== "scrypt-n32768-r8-p1" || box.get("cipher") !== "AES-256-GCM") fail("This file was made by a version this page does not know.");
     const clean = cleanCode(code);
     if (clean.length < 16) fail("Type in the whole share code. It has five groups of four characters.");
     const head = new Map(["format", "version", "kdf", "cipher"].map(k => [k, box.get(k)]));
@@ -294,17 +295,25 @@ const Core = (() => {
     return inside.get("certificates").filter(c => typeof c === "string");
   }
 
+  const isVersion = v => v instanceof Num && v.text === "1";  // the only version of both formats so far
   async function certificate(text) {
-    const c = parse(text), signer = c.get("signer"), report = c.get("report");
+    const c = parse(text);
+    if (!(c instanceof Map)) fail("There is something in the file that is not a report.");
+    const signer = c.get("signer"), report = c.get("report");
     if (!(signer instanceof Map) || !(report instanceof Map)) fail("A part of the report is missing.");
     const kind = {"pc-inspector-certificate": "pc", "gpu-inspector-certificate": "card"}[c.get("format")];
     if (!kind) fail("There is something in the file that is not a report.");
+    if (!isVersion(c.get("version"))) fail("This report uses a version of the format this page does not know, so nothing in it was checked. Reload the page, or check it with the current app.");
+    const only = (m, names) => m.size === names.length && names.every(n => m.has(n)), who = ["public_key", "fingerprint", "owner", "role", "signed_at"];
+    if (!only(c, ["format", "version", "report", "signer", "signature"]) || !only(signer, kind === "card" ? [...who, "card"] : who)) fail("A part of the report is missing, or something was added to it.");
     const pub = unb64(signer.get("public_key"));
     const hex = Array.from((await hash("SHA-256", pub)).slice(0, 10), b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
     const fingerprint = hex.match(/.{4}/g).join("-");
-    const signed = new Map([["format", c.get("format")], ["version", new Num("1")], ["report", report], ["signer", signer]]);
-    const ok = fingerprint === signer.get("fingerprint") && await verify(pub, unb64(c.get("signature")), enc.encode(canonical(signed)));
-    return {kind, ok, fingerprint, signer: plain(signer), report: plain(report)};
+    const signed = new Map([["format", c.get("format")], ["version", c.get("version")], ["report", report], ["signer", signer]]);
+    const signature = unb64(c.get("signature"));
+    const ok = fingerprint === signer.get("fingerprint") && await verify(pub, signature, enc.encode(canonical(signed)));
+    const id = Array.from((await hash("SHA-256", signature)).slice(0, 6), b => b.toString(16).padStart(2, "0")).join("").toUpperCase().match(/.{4}/g).join("-");
+    return {kind, ok, fingerprint, id, signer: plain(signer), report: plain(report)};
   }
 
   // ---- does the verdict follow from the judged parts? (app/pc/score.py and app/pc/checks.py)
@@ -343,18 +352,19 @@ const Core = (() => {
   /* [level, title, explanation] for one certificate */
   function lines(c, myCode, now = new Date()) {
     if (!c.ok) return [["bad", "Changed after it was signed", "Do not trust this report. The signature does not fit its contents."]];
-    const out = [["ok", "Not changed since it was signed", "Every value is exactly as it was when the seller signed it."]];
+    const out = [["ok", "Not changed since it was signed", `Every value is exactly as it was when the seller signed it. Report ID ${c.id}. That alone does not prove the measurements are true.`]];
     const stated = c.kind === "pc" ? (c.report.meta || {}).buyer_code : c.report.payload.run.challenge_code;
     if (sameCode(stated, myCode)) out.push(["ok", "Tested with your code " + myCode, "The test was started after you gave the code to the seller."]);
     else out.push(["warn", "Your code is not in this report", `Your code is ${myCode}, the report has ${stated || "none"}. The test may be from before you asked. Send your code and ask for a new test.`]);
     if (c.kind === "pc") {
       const r = c.report.result, mine = judge(r.parts), said = (r.health || {}).score;
-      if (r.rules !== RULES && r.rules !== 3) out.push(["warn", "Made with other rules than this page knows", "The result cannot be confirmed here. Ask for a test with the current version of the app."]);
+      if (![RULES, 4, 3].includes(r.rules)) out.push(["warn", "Made with other rules than this page knows", "The result cannot be confirmed here. Ask for a test with the current version of the app."]);
       else if (mine.verdict === r.verdict && mine.score === said) out.push(["ok", "The result fits the parts", `Worked out again on this phone: ${mine.verdict.toLowerCase()}, ${mine.score} of 100.`]);
       else out.push(["bad", "The result does not fit the parts", `The parts give ${mine.verdict.toLowerCase()}, ${mine.score} of 100. The report says ${String(r.verdict).toLowerCase()}, ${said}.`]);
       const mode = String((c.report.meta || {}).mode || "");
       if (mode.includes("cancelled") || (c.report.meta || {}).only) out.push(["warn", "This was not a complete check", "Ask for a complete inspection."]);
     }
+    else out.push(["warn", "The card's score was not worked out again here", "This page can do that for a whole PC, not for a single card. Open the file in the app under Verify certificate."]);
     const days = Math.floor((now - testDate(c)) / 864e5);
     if (Number.isNaN(days)) out.push(["warn", "No readable test date", ""]);
     else if (days < -1) out.push(["bad", "Dated in the future", "Check the clock of the tested PC."]);
@@ -492,8 +502,10 @@ const Core = (() => {
     }
   }
   function cardReport(out, c) {
-    const run = c.report.payload.run, res = c.report.payload.result, p = panel("The graphics card"), dl = el("dl"); dl.style.marginLeft = "0";
-    p.append(el("div", "score", `${res.score} of 100`)); p.append(el("p", "", String(res.verdict)));
+    const run = c.report.payload.run, res = c.report.payload.result, full = c.report.payload.assessment || {}, p = panel("The graphics card"), dl = el("dl"); dl.style.marginLeft = "0";
+    p.append(el("div", "score", `${res.score} of 100`)); p.append(el("p", "", String(full.verdict || res.verdict)));
+    for (const l of (full.limitations || []).filter(l => l.material).slice(0, 6)) p.append(el("p", "muted small", l.text));
+    p.append(el("p", "muted small", "Score and verdict are as the report states them. This page checks the signature of a card report, the app also works the score out again."));
     row(dl, "Card", run.identity.name); row(dl, "Card BIOS", c.signer.card.vbios || "not reported");
     if (c.signer.card.uuid) row(dl, "Unique ID of the card", c.signer.card.uuid);
     for (const k of res.categories || []) if (k.points_possible) row(dl, k.label, `${k.points_earned} of ${k.points_possible} points`);
