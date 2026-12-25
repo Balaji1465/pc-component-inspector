@@ -2,15 +2,37 @@
 
 **Check every part of a PC before you buy it, and prove its condition when you sell it.**
 
-PC Component Inspector tests a whole Windows PC, or one used part. It puts the parts under load, compares them with what
+PC Component Inspector tests a whole Windows PC, or one used graphics card. It puts the parts under load, compares them with what
 they claim to be, reads Windows' own crash history, and writes one report with a verdict, a score and every measured value.
 A seller can sign and lock that report, and the buyer can check that nobody changed it.
 
-**[⬇ Download the latest version](../../releases/latest)** · Windows 10 / 11, 64-bit · free · portable (no install)
+### [⬇ Download for Windows](../../releases/latest)
 
-**Buying, and no PC at hand?** → [Check the seller's report on your phone](https://balaji1465.github.io/pc-component-inspector/)
+Windows 10 / 11, 64-bit · free · portable, no install · no account · no telemetry
 
-**The app does not open?** → [Every message and what to do](#if-the-app-does-not-open)
+![The overview: a verdict, a score, what needs attention and every part](docs/images/overview.png)
+
+*Example data.*
+
+| I want to… | Go to |
+|---|---|
+| check a PC or a card before I buy it | [Buying](#5-buying) |
+| check a seller's report **without a PC** | [The phone page](https://balaji1465.github.io/pc-component-inspector/) |
+| sell with a report the buyer can verify | [Selling](#6-selling) |
+| find out why my PC crashes | [Understanding the result](#7-understanding-the-result) |
+| get the app to open | [If the app does not open](#if-the-app-does-not-open) |
+
+### Why this app
+
+- **It says what it does not know.** A part that was not tested is called *not tested*, never "OK". Every result names what it rests
+  on and how sure it is.
+- **It does not trust one stress test.** A graphics card is only called good after checked calculations, a video memory test and a real
+  3D benchmark or game.
+- **Reports cannot be edited unnoticed.** They are signed, and the app works the result out again from the raw measurements.
+- **You do your part first, then walk away.** After a few checks only a person can do, the PC tests itself.
+
+**New in 0.12.0:** Ask an AI · Troubleshooting · Compatibility · "Should I buy it?" · Quick, Standard and Full inspections · comparing two
+reports · signing key backup. [All release notes](../../releases)
 
 ---
 
@@ -22,12 +44,13 @@ A seller can sign and lock that report, and the buyer can check that nobody chan
 4. [Real 3D benchmarks and Download all](#4-real-3d-benchmarks-and-download-all)
 5. [Buying](#5-buying)
 6. [Selling](#6-selling)
-7. [Warranty Watch](#7-warranty-watch)
-8. [Updates](#8-updates)
-9. [Safety and privacy](#9-safety-and-privacy)
-10. [What a report cannot promise](#10-what-a-report-cannot-promise)
-11. [Questions and problems](#11-questions-and-problems)
-12. [Credits and licences](#12-credits-and-licences)
+7. [Understanding the result](#7-understanding-the-result)
+8. [Warranty Watch](#8-warranty-watch)
+9. [Updates](#9-updates)
+10. [Safety and privacy](#10-safety-and-privacy)
+11. [What a report cannot promise](#11-what-a-report-cannot-promise)
+12. [Questions and problems](#12-questions-and-problems)
+13. [Credits and licences](#13-credits-and-licences)
 
 ---
 
@@ -80,11 +103,18 @@ of the newest file in the app's `logs` folder. Issues are public: remove names a
 
 ## 2. How an inspection runs
 
+![The inspection page: choose how deep to test, then do your checks](docs/images/inspection.png)
+
 1. **Your part comes first.** Screen, keyboard, sound, USB ports, fans, cables and case, and starting 3DMark. You can skip
    any of them; the report then says "not tested".
-2. **Then the PC tests itself.** You can walk away. **Quick** takes about 5 minutes and leaves out the deep graphics card test,
-   **Standard** about 20, **Full** about 90. Use Full before money changes hands.
+2. **Then the PC tests itself.** You can walk away.
 3. **You get one report** with a verdict, a score and a result for every part.
+
+| Inspection | Automatic part | What you get |
+|---|---|---|
+| **Quick** | about 5 minutes | Every part for a minute or two at full load. No deep graphics card test, and the report says so |
+| **Standard** | about 20 minutes | Adds the deep graphics card test and one 3D benchmark |
+| **Full** | about 90 minutes | Long load, every memory test and every benchmark. **Use this before money changes hands** |
 
 ## 3. What it tests
 
@@ -92,9 +122,9 @@ of the newest file in the app's `logs` folder. Issues are public: remove names a
 |---|---|
 | **Processor** | Calculations with known results on every core, together and one at a time; heat; whether it holds its speed; the known voltage fault of Intel's 13th / 14th generation |
 | **Memory** | Eight patterns in the free memory, measured speed, modules, rated and running speed, single or dual channel |
-| **Graphics card** | Real model against the claimed one, video memory, calculations and 3D pictures compared bit by bit (also while hot), slot speed under load, temperatures, fans, real 3D benchmarks |
-| **Drives** | Health values, wear, hours, cable errors and connection speed; places read all over the drive; write and read-back |
-| **Power supply** | Processor and graphics card at full load, then quick jumps in load like in games; 12 V at the graphics card; sudden power-offs |
+| **Graphics card** | Real model against the claimed one, nine video memory patterns, calculations and 3D pictures compared bit by bit (also while hot), slot speed under load, temperatures, fans, real 3D benchmarks |
+| **Drives** | Health values, wear, hours, cable errors and connection speed; whether damage has grown since an earlier check; places read all over the drive; write and read-back |
+| **Power supply** | Processor and graphics card at full load, then quick jumps in load like in games; 12 V at the graphics card, where it is reported; sudden power-offs. The result is an estimate |
 | **Cooling** | Temperatures at idle, under load and afterwards; throttling |
 | **Stability** | Blue screens, sudden power-offs, hardware errors and graphics resets in the Windows log |
 | **Motherboard** | Its USB, SATA, M.2, network and sound controllers, the M.2 connection, errors recorded while everything is under load, BIOS |
@@ -144,7 +174,12 @@ Superposition and 3DMark are for private use; a business needs their professiona
 2. Drop the seller's `.gpicert` file on the same page and type in the share code. The app checks the signature and works the
    result out again from the measurements. A changed file is refused.
 3. At pickup, use **Compare with this PC**, and run a Standard inspection if you can.
-4. **What this means** gives you the points to raise, the questions to ask and a checklist.
+4. **What this means** gives you the points to raise, the questions to ask and a checklist. For a single graphics card it answers seven
+   questions about buying it.
+
+![Checking a seller's certificate](docs/images/verify.png)
+
+*Example data.*
 
 ### No PC? Check the report on your phone
 
@@ -166,44 +201,52 @@ honest when making it, so watch your code being typed in on a video call, and lo
 3. Press **Share a sealed copy**. Send the file one way and the share code another way, for example by phone. **Copy a message
    for the buyer** explains how to check it on a phone.
 4. **Copy a sales listing** writes your advert from the measured parts, with the known faults in it.
-
 5. For a buyer without internet, **Save an offline bundle** puts the file and the page that checks it in one zip.
 
-## 7. Warranty Watch
+**Back up your signing key** in **Settings**. If you lose the key or its password, nobody can restore it, and you can no longer sign as the
+same seller. Certificates you already gave out stay valid.
+
+## 7. Understanding the result
+
+- **Troubleshooting** explains every problem of the last test: likely causes, safe checks, and what is still unknown.
+- **History → Compare** puts two results side by side: temperatures, drivers, changed parts, new and resolved warnings.
+- **Compatibility** tells you whether a new part fits, from the values you enter from data sheets. It never guesses a missing one.
+- **Ask an AI** opens ChatGPT or Claude with your report already in the chat.
+
+![Ask an AI: the exact text is shown before anything opens](docs/images/ask-ai.png)
+
+*Example data.* You see the exact text first. Names, serial numbers and codes are left out. Clicking an AI gives that text to its company, and
+your browser keeps it in its history. Gemini and Copilot do not take text from a link, so it is copied: press **Ctrl+V**. **Save as a file…** has no length
+limit, so you can drag the measurements into any AI chat. An AI can be wrong, and its answer is never part of the report or certificate.
+
+## 8. Warranty Watch
 
 Choose the parts and the last day of your warranty or return period. The app tests them on a schedule, compares every run
 with the first one and tells you about new errors, crashes and slowdowns. **Save proof for a claim** puts the summary and all
 dated reports in one zip.
 
-## 8. Updates
+## 9. Updates
 
 From 0.10.0 on, updates install themselves; you can turn that off in **Settings → Updates**. Every update must carry the
-publisher's signature, or it is refused. Your reports, keys and settings stay.
+publisher's signature, or it is refused, and older versions are never installed over newer ones. Your reports, keys and settings stay.
 
-## 9. Safety and privacy
+## 10. Safety and privacy
 
-- The load tests are like a very demanding game. They stop when the graphics card or processor gets too hot.
+- The load tests are like a very demanding game. They stop when the graphics card or processor gets too hot, or
+  when its temperature can no longer be read.
 - No firmware is changed. The drive test writes a temporary file and deletes it. Fans go back to automatic.
 - **Nothing is uploaded by itself.** Reports stay in the app's folder until you share them or click an AI in **Ask an AI**.
+- The app goes online only to look for updates and to download tools you ask for.
 - A faulty PC may crash during a test. Save your work first.
 
-## 10. What a report cannot promise
+## 11. What a report cannot promise
 
 - No software can be 100 % right about hardware. A fault that did not show during the test is not in the report.
 - A signature proves that the file was not changed. It cannot prove that a dishonest seller tested the PC you are being
   sold: use a buyer's code and compare at pickup.
 - Only free memory can be tested while Windows runs. Software cannot read the wattage or age of a power supply.
 
-## 11. Questions and problems
-
-**What does a problem mean?** **Troubleshooting** explains every problem of the last test: likely causes, safe checks, and what
-is still unknown.
-
-**Does a new part fit?** **Compatibility** compares the values you enter from data sheets. It never guesses a missing one.
-
-**Want a second opinion?** **Ask an AI** opens ChatGPT or Claude with the report already in the chat. For Gemini and Copilot it is
-copied: press Ctrl+V. **Save as a file** keeps every measurement, to drag into any AI chat. You see the exact text first. Names, serial numbers and codes are left out. An AI can be wrong, and its
-answer is not part of the report.
+## 12. Questions and problems
 
 **Asking somebody for help?** **Settings → Data → Diagnostic bundle** saves logs without your name, folders or serial numbers.
 You see everything before it is saved, and the app never sends it.
@@ -216,7 +259,7 @@ You see everything before it is saved, and the app never sends it.
 
 **Where are the reports?** In the `reports` folder next to the program. **Settings → Data** opens it.
 
-## 12. Credits and licences
+## 13. Credits and licences
 
 PC Component Inspector © Balaji. It uses these components under their own licences:
 
