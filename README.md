@@ -82,8 +82,8 @@ of the newest file in the app's `logs` folder. Issues are public: remove names a
 
 1. **Your part comes first.** Screen, keyboard, sound, USB ports, fans, cables and case, and starting 3DMark. You can skip
    any of them; the report then says "not tested".
-2. **Then the PC tests itself.** You can walk away. **Quick** takes about 20 minutes, **Full** about 90. Use Full before
-   money changes hands.
+2. **Then the PC tests itself.** You can walk away. **Quick** takes about 5 minutes and leaves out the deep graphics card test,
+   **Standard** about 20, **Full** about 90. Use Full before money changes hands.
 3. **You get one report** with a verdict, a score and a result for every part.
 
 ## 3. What it tests
@@ -143,7 +143,7 @@ Superposition and 3DMark are for private use; a business needs their professiona
    report, the report was made after you asked for it.
 2. Drop the seller's `.gpicert` file on the same page and type in the share code. The app checks the signature and works the
    result out again from the measurements. A changed file is refused.
-3. At pickup, use **Compare with this PC**, and run a Quick inspection if you can.
+3. At pickup, use **Compare with this PC**, and run a Standard inspection if you can.
 4. **What this means** gives you the points to raise, the questions to ask and a checklist.
 
 ### No PC? Check the report on your phone
@@ -167,6 +167,8 @@ honest when making it, so watch your code being typed in on a video call, and lo
    for the buyer** explains how to check it on a phone.
 4. **Copy a sales listing** writes your advert from the measured parts, with the known faults in it.
 
+5. For a buyer without internet, **Save an offline bundle** puts the file and the page that checks it in one zip.
+
 ## 7. Warranty Watch
 
 Choose the parts and the last day of your warranty or return period. The app tests them on a schedule, compares every run
@@ -182,7 +184,7 @@ publisher's signature, or it is refused. Your reports, keys and settings stay.
 
 - The load tests are like a very demanding game. They stop when the graphics card or processor gets too hot.
 - No firmware is changed. The drive test writes a temporary file and deletes it. Fans go back to automatic.
-- **Nothing is uploaded.** Reports stay in the app's folder until you share them.
+- **Nothing is uploaded by itself.** Reports stay in the app's folder until you share them or click an AI in **Ask an AI**.
 - A faulty PC may crash during a test. Save your work first.
 
 ## 10. What a report cannot promise
@@ -193,6 +195,18 @@ publisher's signature, or it is refused. Your reports, keys and settings stay.
 - Only free memory can be tested while Windows runs. Software cannot read the wattage or age of a power supply.
 
 ## 11. Questions and problems
+
+**What does a problem mean?** **Troubleshooting** explains every problem of the last test: likely causes, safe checks, and what
+is still unknown.
+
+**Does a new part fit?** **Compatibility** compares the values you enter from data sheets. It never guesses a missing one.
+
+**Want a second opinion?** **Ask an AI** opens ChatGPT or Claude with the report already in the chat. For Gemini and Copilot it is
+copied: press Ctrl+V. **Save as a file** keeps every measurement, to drag into any AI chat. You see the exact text first. Names, serial numbers and codes are left out. An AI can be wrong, and its
+answer is not part of the report.
+
+**Asking somebody for help?** **Settings → Data → Diagnostic bundle** saves logs without your name, folders or serial numbers.
+You see everything before it is saved, and the app never sends it.
 
 **The PC switches off during a test.** Check the processor temperature first (cooler, pump, paste), then the power supply.
 
